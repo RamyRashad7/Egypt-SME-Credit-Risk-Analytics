@@ -1,165 +1,261 @@
 # Egypt SME Data Warehouse — The Hidden Credit Risk
 
-An end-to-end data analytics project that transforms synthetic Egyptian SME lending data into a SQL Server data warehouse and two business-intelligence solutions: Power BI and Tableau.
+<p align="center">
+  <strong>An End-to-End Data Analytics & Credit Risk Intelligence Project</strong>
+  <br>
+  SQL Server · Python · Power BI · Tableau
+</p>
 
-> **Data notice:** The portfolio data used in this project is synthetic. The findings demonstrate an analytical approach and must not be interpreted as actual Egyptian lending-market statistics.
+---
 
 ## Project Overview
 
-The project examines the credit portfolio of 2,000 Egyptian SMEs from July 2023 to June 2026. Five source datasets are cleaned, standardised and modelled into a star schema, then used for credit-risk analysis and reporting.
+This project explores credit risk within a synthetic portfolio of Egyptian Small and Medium-sized Enterprises (SMEs).
 
-The central question is whether loan status accurately reflects repayment behaviour. The analysis compares the reported status-based default measure with a behavioural definition based on installments more than 90 days past due (90+ DPD) as of 30 June 2026.
+It demonstrates an end-to-end analytics workflow, transforming raw lending data into a structured data warehouse and interactive business intelligence dashboards.
 
-## Key Findings
+The project investigates a critical question:
+
+**Does the reported loan status accurately reflect the actual repayment behaviour and credit risk of the portfolio?**
+
+By comparing reported loan statuses with repayment performance, the analysis identifies potential hidden delinquency that may not be visible through conventional status-based reporting.
+
+> **Data Disclaimer:** All data used in this project is synthetic and created for analytical and educational purposes. The results do not represent actual Egyptian banking or lending-market statistics.
+
+## Business Challenge
+
+Financial institutions may underestimate credit risk when loan classifications are not updated in line with actual repayment behaviour.
+
+A loan may still be labelled Active, Rescheduled, or Restructured even when its repayment obligations are significantly overdue.
+
+This project addresses that challenge by:
+
+- Analysing repayment behaviour and outstanding balances.
+- Identifying loans more than 90 days past due (90+ DPD).
+- Comparing reported default classifications with behavioural delinquency.
+- Highlighting loans that may require further credit-risk investigation.
+- Building dashboards to support portfolio monitoring and decision-making.
+
+## Key Portfolio Insights
+
+The analysis covers 2,000 synthetic Egyptian SMEs over the period from July 2023 to June 2026.
 
 | Metric | Result |
 |---|---:|
 | Companies | 2,000 |
 | Loans | 1,601 |
-| Total disbursed | EGP 919.6M |
-| Outstanding balance (EAD) | EGP 193.9M |
-| Reported status-based default rate (by disbursed value) | 3.72% |
-| 90+ DPD default rate (by disbursed value) | 6.18% |
+| Total Disbursed | EGP 919.6M |
+| Outstanding Balance (EAD) | EGP 193.9M |
+| Reported Status-Based Default Rate | 3.72% |
+| Behavioural 90+ DPD Rate | 6.18% |
 | Loans at 90+ DPD | 146 |
-| Loans at 90+ DPD but labelled Active / Rescheduled / Restructured | 42 |
+| 90+ DPD Loans Labelled Active / Rescheduled / Restructured | 42 |
 
-**Main insight:** The status-based measure reports a 3.72% default rate by disbursed value, while the 90+ DPD measure reports 6.18%. This is a 2.46 percentage-point gap. The 42 loans behind the discrepancy represent a group requiring review.
+### Main Finding
 
-## Business Problem
+The behavioural 90+ DPD default rate is **6.18%**, compared with a reported status-based default rate of **3.72%**.
 
-Credit teams may rely on a loan-status field that is not updated in line with actual repayment behaviour. When this happens, portfolio reports can understate delinquency and credit risk.
+This represents a difference of **2.46 percentage points**.
 
-The source data also contains quality issues such as duplicate records, inconsistent date and period formats, text-formatted amounts, inconsistent interest-rate scales and category-label variations.
+The analysis also identifies 42 loans that are more than 90 days past due but are still classified as Active, Rescheduled, or Restructured.
 
-## Solution & Workflow
+These cases highlight the importance of monitoring actual repayment behaviour rather than relying exclusively on loan-status classifications.
 
-1. **Source data:** Five synthetic CSV datasets covering companies, loans, repayments, monthly financials and transactions.
-2. **Data preparation:** Deduplication, type conversion, date parsing, category standardisation and visible flags for estimated or repaired values.
-3. **Data warehouse:** A SQL Server star schema with fact and dimension tables, plus a reporting layer.
-4. **Business intelligence:** Power BI report and Tableau dashboards for portfolio structure, repayment behaviour and credit-risk analysis.
-5. **Independent validation:** Python analysis recalculates headline metrics from the source CSV data and compares reported status with repayment behaviour.
+*Rates are calculated by disbursed value, as defined in the project analysis.*
 
-## Data Warehouse Model
+---
 
-The documented warehouse includes these fact tables:
+## Project Workflow
+
+1. **Data Preparation** — Cleaning, deduplication, standardisation, date parsing, and data-quality checks.
+2. **Data Warehousing** — Designing a SQL Server Star Schema to organise lending and repayment data.
+3. **Data Analysis** — Using Python to investigate repayment behaviour, delinquency, portfolio segments, and risk indicators.
+4. **Business Intelligence** — Developing interactive Power BI and Tableau dashboards.
+5. **Validation** — Comparing portfolio metrics and investigating inconsistencies in reported loan statuses.
+
+## Data Warehouse Architecture
+
+The documented warehouse follows a **Star Schema** design.
+
+### Fact Tables
 
 - `FactLoans`
 - `FactRepayments`
 - `FactMonthlyFinancials`
 - `FactTransactions`
 
-Key dimensions include:
+### Dimension Tables
 
 - `DimCompany`
 - `DimDate`
 - `DimLoan`
 - `DimTransactionType`
 
-The model uses shared dimensions to support analysis across the different business processes. `FactRepayments` uses separate date roles for due date and paid date.
+Shared dimensions support analysis across different business processes. The repayment fact table uses separate date roles for due dates and payment dates.
 
-## Dashboards & Screenshots
+![Star Schema Architecture](Documentation/Star_Schema.png)
 
-Dashboard screenshots are available in [`Screenshots/`](Screenshots/).
+---
 
-### Power BI
-The documented Power BI report contains six pages:
+# Dashboards & Visual Analytics
 
-- Home
-- Executive
-- Risk
-- Credit Decision
-- Early Warning
-- Customer Behaviour
+## Power BI
 
-### Tableau
-The Tableau workbook contains four dashboards:
+The Power BI report is designed to provide a comprehensive view of the credit portfolio, covering executive performance, credit risk, decision support, and early-warning indicators.
 
-- Portfolio Structure & Cohorts
-- Customer 360 — Value & Behavior
-- Credit Variables, Seasonality & Geo
-- Early Warning & Transaction Behavior
+### 1. Home Dashboard
 
-The packaged Tableau workbook is available at [`Tableau/SME_Credit_Portfolio.twbx`](Tableau/SME_Credit_Portfolio.twbx).
+![Power BI - Home](Screenshots/PowerBI/1_Home.png)
 
-## Tools & Technologies
+### 2. Executive Dashboard
 
-- **SQL Server / T-SQL** — data warehouse and SQL validation
-- **Power BI / DAX** — interactive reporting and measures
-- **Tableau** — interactive dashboards
-- **Python** — independent analysis and validation
-- **Python libraries:** pandas, NumPy, SciPy and Matplotlib
+![Power BI - Executive](Screenshots/PowerBI/2_Executive.png)
+
+### 3. Risk Analysis Dashboard
+
+![Power BI - Risk Analysis](Screenshots/PowerBI/3_Risk_Analysis.png)
+
+### 4. Credit Decision Dashboard
+
+![Power BI - Credit Decision](Screenshots/PowerBI/4_Credit_Decision.png)
+
+### 5. Early Warning Dashboard
+
+![Power BI - Early Warning](Screenshots/PowerBI/5_Early_Warning.png)
+
+### 6. Customer Behaviour Dashboard
+
+![Power BI - Customer Behaviour](Screenshots/PowerBI/6_Customer_Behaviour.png)
+
+---
+
+## Tableau
+
+The Tableau dashboards provide additional analytical perspectives on portfolio composition, customer behaviour, credit variables, and early-warning signals.
+
+### 1. Portfolio Structure & Cohorts
+
+![Tableau - Portfolio Structure](Screenshots/Tableau/1_Portfolio_Structure.png)
+
+### 2. Customer 360 — Value & Behaviour
+
+![Tableau - Customer 360](Screenshots/Tableau/2_Customer_360.png)
+
+### 3. Credit Variables, Seasonality & Geography
+
+![Tableau - Credit Variables](Screenshots/Tableau/3_Credit_Variables.png)
+
+### 4. Early Warning & Transaction Behaviour
+
+![Tableau - Early Warning](Screenshots/Tableau/4_Early_Warning.png)
+
+**Tableau Packaged Workbook:**  
+[Open SME Credit Portfolio Workbook](Tableau/SME_Credit_Portfolio.twbx)
+
+---
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| SQL Server | Data warehousing and SQL-based validation |
+| T-SQL | Queries and portfolio-level analysis |
+| Python | Data cleaning, analysis, and validation |
+| Pandas & NumPy | Data manipulation and numerical analysis |
+| SciPy | Statistical analysis |
+| Matplotlib | Data visualisation |
+| Power BI | Interactive dashboards and DAX measures |
+| Tableau | Business intelligence and visual analytics |
+| Git & GitHub | Version control and project documentation |
 
 ## Repository Structure
 
 ```text
-Egypt-SME-Credit-Risk/
+Egypt-SME-Credit-Risk-Analytics/
 │
-├── README.md
-├── .gitignore
+├── Analysis/
+│   ├── analysis.py
+│   ├── charts.py
+│   ├── clean.py
+│   ├── diagrams.py
+│   └── output/
+│       ├── charts/
+│       ├── results.json
+│       └── analytical CSV outputs
 │
 ├── Documentation/
 │   ├── Project_Description.pdf
-│   └── Project_Documentation.pdf
+│   ├── Project_Documentation.pdf
+│   └── Star_Schema.png
+│
+├── SQL/
+│   ├── 01_Default_Reconciliation.sql
+│   ├── 02_Stale_Status_Loans.sql
+│   └── 03_Outstanding_Balance_EAD.sql
 │
 ├── Screenshots/
 │   ├── PowerBI/
 │   └── Tableau/
 │
-├── PowerBI/
-│   └── README.md
-│       # The PBIX file is stored externally because it exceeds GitHub's
-│       # 100 MB per-file limit. Add a trusted download link here.
-│
 ├── Tableau/
 │   └── SME_Credit_Portfolio.twbx
 │
-├── SQL/
-│   ├── Database_Creation/
-│   ├── Data_Cleaning/
-│   ├── Transformations/
-│   └── Data_Validation/
-│
-└── Analysis/
-    ├── analysis.py
-    ├── charts.py
-    └── output/
+├── .gitignore
+└── README.md
 ```
 
-Only keep folders that contain actual project files. Empty folders are not tracked by Git; add a small README or `.gitkeep` only when you need to preserve an intentionally empty folder.
+## SQL Validation Scripts
 
-## SQL Implementation Status
+Three SQL validation scripts are included:
 
-The project documentation describes the SQL Server warehouse and three validation queries (default reconciliation, the 42 stale-status loans and outstanding balance). However, the original database-creation, cleaning and transformation scripts were not included in the materials reviewed, and the validation queries were not executed in SQL Server.
+1. `01_Default_Reconciliation.sql` — Reconciles reported default classifications with behavioural delinquency.
+2. `02_Stale_Status_Loans.sql` — Identifies loans with 90+ DPD that retain non-default status classifications.
+3. `03_Outstanding_Balance_EAD.sql` — Analyses outstanding balances and Exposure at Default (EAD).
 
-Add the actual `.sql` files to the corresponding `SQL/` subfolders before describing those scripts as delivered or reproducible. Do not recreate or claim scripts that are not part of the project.
+The repository currently includes these validation scripts. The complete database creation, data-loading, cleaning, and transformation scripts are not included.
 
-## Power BI File
+## Power BI File Availability
 
-The original `.pbix` file is approximately 214 MB, so it is intentionally excluded from this Git repository. Add a Google Drive, OneDrive or other trusted download link in `PowerBI/README.md` if you want reviewers to access it.
+The original Power BI `.pbix` file is approximately 214 MB and is excluded from this GitHub repository because of GitHub's individual file-size limit.
 
-Before sharing, consider optimising a copy of the PBIX in Power BI Desktop. The project review identified repeated loading of the large transaction ledger and unused raw/reporting/backup tables as major contributors to file size. Verify dependencies before removing or changing any model tables.
+A downloadable copy can be shared through Google Drive or OneDrive.
+
+**Power BI Download:** Add your trusted download link here when available.
 
 ## Data & Reproducibility
 
-The source datasets are synthetic. If you are permitted to redistribute them, place appropriately sized, non-sensitive source files in `Data/`. Otherwise, keep the raw data out of GitHub and document how a reviewer can obtain or regenerate it.
+The project uses five synthetic source datasets covering:
 
-The project documentation describes Python validation using the original CSV files. Include the actual analysis scripts and a dependency file (for example, `requirements.txt`) if you want others to reproduce that workflow.
+- Companies
+- Loans
+- Repayments
+- Monthly Financials
+- Transactions
 
-## Limitations
+The raw source datasets and large database file are not included in this repository.
 
-- The dataset is synthetic; results are illustrative, not real-world portfolio estimates.
-- LGD of 45% is a model assumption and is not calibrated.
-- The portfolio-wide probability-of-default measure is a cumulative three-year count rate, not a 12-month PD.
-- Restructured loans are assessed against their original schedules because revised restructuring terms are not present in the data.
-- SQL validation queries are documented as written but were not executed in SQL Server in the reviewed documentation.
+Python analysis scripts and analytical outputs are included. Reproducing the complete workflow requires access to the corresponding source datasets and database environment.
 
-## Documentation
+## Limitations & Assumptions
+
+- The dataset is synthetic and does not represent real-world lending statistics.
+- LGD of 45% is an analytical assumption and is not calibrated against actual recovery data.
+- The portfolio-wide probability-of-default measure represents a cumulative three-year count rate, not a 12-month PD.
+- Restructured loans are assessed against their original repayment schedules because revised restructuring terms are not available.
+- SQL validation scripts are included, but the complete warehouse deployment scripts are not included.
+
+## Project Documentation
 
 - [Project Description](Documentation/Project_Description.pdf)
 - [Technical & Analytical Documentation](Documentation/Project_Documentation.pdf)
+- [Star Schema Architecture](Documentation/Star_Schema.png)
 
 ---
 
-**Project:** Egypt SME Data Warehouse — The Hidden Credit Risk  
-**Portfolio cut-off:** 30 June 2026  
-**Data type:** Synthetic
+<p align="center">
+  <strong>Egypt SME Data Warehouse — The Hidden Credit Risk</strong>
+  <br>
+  Credit Risk Analytics · Data Warehousing · Business Intelligence
+  <br>
+  <sub>Portfolio Cut-off: 30 June 2026 | Data Type: Synthetic</sub>
+</p>
