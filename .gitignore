@@ -1,0 +1,26 @@
+# Power BI — large binary report (share externally or use an approved LFS setup)
+*.pbix
+
+# Local/raw data — commit only if redistribution is permitted and files are appropriately sized
+Data/Original/
+Data/Raw/
+*.hyper
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Temporary and system files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+~$*
+
+Data/Data_Modling/EgyptSME_DW

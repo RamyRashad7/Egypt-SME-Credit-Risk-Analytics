@@ -1,0 +1,78 @@
+{
+ "loans": 1601,
+ "companies": 2000,
+ "installments": 26807,
+ "total_disbursed": 919575000.0,
+ "rep_n": 104,
+ "rep_amt": 34240000.0,
+ "dpd_n": 146,
+ "dpd_amt": 56860000.0,
+ "pbi_asof_n": 125,
+ "pbi_asof_amt": 49310000.0,
+ "rep_rate_n": 0.06495940037476577,
+ "rep_rate_amt": 0.03723459206698747,
+ "dpd_rate_n": 0.09119300437226734,
+ "dpd_rate_amt": 0.061832911943017155,
+ "pbi_asof_rate_n": 0.07807620237351655,
+ "pbi_asof_rate_amt": 0.05362259739553598,
+ "stale_n": 42,
+ "stale_amt": 22620000.0,
+ "stale_by_group": {
+  "Active": 24,
+  "Restructured": 18
+ },
+ "stale_amt_by_group": {
+  "Active": 13205000.0,
+  "Restructured": 9415000.0
+ },
+ "stale_by_label": {
+  "active": 24,
+  "rescheduled": 14,
+  "restructured": 4
+ },
+ "reported_not_dpd": 0,
+ "crosstab": {
+  "false": {
+   "Active": 715,
+   "Closed": 740,
+   "Non-Performing": 0,
+   "Restructured": 0,
+   "Written Off": 0
+  },
+  "true": {
+   "Active": 24,
+   "Closed": 0,
+   "Non-Performing": 86,
+   "Restructured": 18,
+   "Written Off": 18
+  }
+ },
+ "ead_total": 193904789.3770333,
+ "ead_def90": 30462550.996904097,
+ "ead_rep": 19298580.065989632,
+ "ead_rate_dpd": 0.1571005599953076,
+ "ead_rate_rep": 0.09952606187805395,
+ "ead_stale": 11163970.930914463,
+ "ead_by_group": {
+  "Active": 169341057.5232969,
+  "Closed": 78565.79840575588,
+  "Non-Performing": 16364783.98978109,
+  "Restructured": 5186585.98934103,
+  "Written Off": 2933796.0762085426
+ },
+ "ead_open_total": 193826223.5786276,
+ "EL_original": 26880768.269831356,
+ "EL_ead_portfolioPD": 7957242.137458518,
+ "stage3_LGDxEAD": 13708147.948606845,
+ "stage3_LGDxEAD_stale": 5023786.918911508,
+ "ap_assumed_n": 260,
+ "ad_blank_n": 252,
+ "unpaid_inst": 916,
+ "unpaid_gt90": 677,
+ "late_paid_gt90": 0,
+ "EL_staged": 20412078.797213487,
+ "ead_perf": 163363672.58172348,
+ "el3": 13708147.948606845,
+ "elp": 6703930.848606642,
+ "el3_status_only": 8684361.029695334
+}

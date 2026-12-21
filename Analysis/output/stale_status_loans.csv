@@ -1,0 +1,43 @@
+loan_id,company_id,stat,group,P,ead,maxdpd,sector,gov
+LN-000863,CMP-01058,rescheduled,Restructured,295000.0,143983.53247893654,659.0,Retail,Cairo
+LN-000419,CMP-00521,active,Active,140000.0,53036.301838683656,655.0,IT Services,Cairo
+LN-000172,CMP-00212,active,Active,230000.0,66297.18690817458,653.0,Construction,Alexandria
+LN-000737,CMP-00903,rescheduled,Restructured,40000.0,33207.77570238241,634.0,Retail,Cairo
+LN-000081,CMP-00091,rescheduled,Restructured,210000.0,160638.68806942913,582.0,Retail,Giza
+LN-000919,CMP-01128,active,Active,85000.0,24079.570597341964,576.0,Agriculture & Export,Cairo
+LN-000356,CMP-00438,restructured,Restructured,95000.0,103716.81445938609,561.0,Textile & Garments,Sharqia
+LN-000018,CMP-00020,active,Active,250000.0,226816.76284891233,532.0,Construction,Alexandria
+LN-001204,CMP-01496,active,Active,155000.0,134443.19579306475,478.0,Construction,Assiut
+LN-000421,CMP-00524,active,Active,3780000.0,1457857.8287796862,455.0,Construction,Sharqia
+LN-001301,CMP-01620,rescheduled,Restructured,175000.0,175362.80287190335,413.0,Retail,Ismailia
+LN-001297,CMP-01613,rescheduled,Restructured,210000.0,28480.309649129278,411.0,Logistics,Sharqia
+LN-000532,CMP-00654,active,Active,30000.0,5802.283245049283,406.0,Food Services,Beheira
+LN-001351,CMP-01681,restructured,Restructured,1725000.0,476434.8123562807,399.0,Logistics,Beheira
+LN-001557,CMP-01941,active,Active,520000.0,197619.32619452398,379.0,Food Services,Cairo
+LN-000915,CMP-01124,rescheduled,Restructured,235000.0,66700.55155166579,341.0,Retail,Alexandria
+LN-001164,CMP-01444,rescheduled,Restructured,1190000.0,948033.5170092938,331.0,Retail,Giza
+LN-000609,CMP-00750,rescheduled,Restructured,55000.0,10910.5067197492,327.0,IT Services,Cairo
+LN-000050,CMP-00055,active,Active,245000.0,44976.08432701447,319.0,Agriculture & Export,Giza
+LN-000434,CMP-00540,active,Active,60000.0,31338.979281773383,297.0,IT Services,Qalyubia
+LN-001022,CMP-01265,active,Active,220000.0,45269.05800566792,292.0,Construction,Giza
+LN-000390,CMP-00482,active,Active,625000.0,115253.62775511605,240.0,Retail,Giza
+LN-000731,CMP-00895,active,Active,1105000.0,726236.9763461847,208.0,Logistics,Fayoum
+LN-000163,CMP-00199,active,Active,180000.0,130352.05291016445,197.0,Retail,Giza
+LN-000625,CMP-00767,rescheduled,Restructured,130000.0,101113.21922031432,196.0,Retail,Alexandria
+LN-000738,CMP-00904,rescheduled,Restructured,2595000.0,1385800.4376568082,194.0,Textile & Garments,Beni Suef
+LN-000114,CMP-00132,active,Active,455000.0,311651.9708423166,193.0,Metal Industries,Beheira
+LN-000767,CMP-00935,rescheduled,Restructured,1245000.0,837483.3945385132,178.0,Logistics,Sharqia
+LN-000539,CMP-00661,restructured,Restructured,480000.0,237583.0232812576,167.0,Food Services,Assiut
+LN-001534,CMP-01913,active,Active,370000.0,70207.75110687647,164.0,Metal Industries,Minya
+LN-000363,CMP-00447,active,Active,20000.0,7935.647140310989,148.0,Health & Pharma,Cairo
+LN-000052,CMP-00058,active,Active,1980000.0,1119035.5441081128,148.0,Construction,Qalyubia
+LN-000235,CMP-00292,active,Active,150000.0,137068.42404947858,141.0,Retail,Gharbia
+LN-000603,CMP-00744,rescheduled,Restructured,70000.0,28693.98266976796,136.0,Retail,Beheira
+LN-001496,CMP-01865,rescheduled,Restructured,255000.0,138571.6616700254,127.0,Construction,Suez
+LN-000157,CMP-00191,active,Active,55000.0,35612.906267915525,125.0,Health & Pharma,Cairo
+LN-001115,CMP-01385,rescheduled,Restructured,25000.0,12359.364448129234,118.0,Health & Pharma,Cairo
+LN-000432,CMP-00537,restructured,Restructured,385000.0,297511.59498805756,106.0,Textile & Garments,Menoufia
+LN-000044,CMP-00049,active,Active,65000.0,30903.04858746504,102.0,Agriculture & Export,Cairo
+LN-000533,CMP-00655,active,Active,50000.0,9524.690804534463,100.0,IT Services,Alexandria
+LN-000402,CMP-00502,active,Active,900000.0,243622.38516334054,97.0,Metal Industries,Gharbia
+LN-000366,CMP-00452,active,Active,1535000.0,752443.3386717233,95.0,Metal Industries,Gharbia
