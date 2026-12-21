@@ -105,7 +105,7 @@ The Power BI report is designed to provide a comprehensive view of the credit po
 
 ### 1. Home Dashboard
 
-![Power BI - Home](Screenshots/PowerBI/1_Home.png)
+![Power BI - Home](Screenshots/PowerBI/1_Home.png.png)
 
 ### 2. Executive Dashboard
 
